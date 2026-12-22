@@ -95,7 +95,10 @@ def build_health(stays, model, config, source):
             kpi("Hospital discharges analyzed", int(by_year["discharges"].sum())),
             kpi(f"Stays over {days} days in {test_year}", round(float(last["long_stay_pct"]), 1), "%",
                 round(float(last["long_stay_pct"] - first["long_stay_pct"]), 1)),
-            kpi(f"Same, with the {train_year} mix of diagnoses", round(float(last["same_mix_pct"]), 1), "%",
+            kpi(f"Bed-days used by those stays in {test_year}",
+                round(float(last["long_stay_days_pct"]), 1), "%",
+                round(float(last["long_stay_days_pct"] - first["long_stay_days_pct"]), 1)),
+            kpi(f"Stays over {days} days, with the {train_year} mix of diagnoses", round(float(last["same_mix_pct"]), 1), "%",
                 round(float(last["same_mix_pct"] - first["same_mix_pct"]), 1)),
             kpi(f"Model ROC AUC on {test_year}", round(float(final["roc_auc"]), 3)),
         ],
@@ -109,6 +112,14 @@ def build_health(stays, model, config, source):
                 "causes", "bar", "Reasons for hospitalization (% of discharges)", "chapter",
                 {"share_pct": "Share of discharges"},
                 records(chapters, ["year", "chapter", "share_pct", "discharges"]), "year",
+            ),
+            chart(
+                "bed_days", "bar", "Who is admitted and who uses the beds (%)", "chapter",
+                {"stays_pct": "Share of stays", "bed_days_pct": "Share of bed-days"},
+                records(
+                    chapters.sort_values(["year", "bed_days_pct"], ascending=[True, False]),
+                    ["year", "chapter", "stays_pct", "bed_days_pct"],
+                ), "year",
             ),
             chart(
                 "long_stays_by_cause", "bar", f"Stays over {days} days by reason (%)", "chapter",
@@ -142,6 +153,8 @@ def build_health(stays, model, config, source):
             ),
         ],
         "highlights": [
+            f"Stays over {days} days were {last['long_stay_pct']:.1f}% of stays in {test_year} but used "
+            f"{last['long_stay_days_pct']:.1f}% of bed-days.",
             f"The top reason for hospitalization in {test_year} was {top['chapter'].lower()}, "
             f"with {top['share_pct']:.1f}% of discharges.",
             f"Stays over {days} days went from {first['long_stay_pct']:.1f}% in {train_year} to "

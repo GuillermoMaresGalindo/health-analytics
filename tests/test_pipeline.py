@@ -85,7 +85,7 @@ def test_no_private_data(insights_text):
     allowed = {
         "year", "chapter", "age_group", "Men", "Women", "state", "group", "feature", "auc_drop",
         "discharges", "rows", "share_pct", "long_stay_pct", "same_mix_pct", "adjusted_pct",
-        "median_days", "mean_days", "predicted_pct", "observed_pct",
+        "median_days", "mean_days", "stays_pct", "bed_days_pct", "predicted_pct", "observed_pct",
     }
     tables = [chart["data"] for chart in data["charts"]]
     tables += [data["model"]["by_age"], data["model"]["by_sex"]]
@@ -165,6 +165,19 @@ def test_case_mix_and_small_groups(tmp_path):
         states.loc["Aguascalientes", "adjusted_pct"]
     )
     assert "Eye" not in set(result["by_chapter"]["chapter"]), "19 egresos no se publican"
+
+
+def test_bed_days(tmp_path):
+    con = load_rows(tmp_path, {2023: [
+        *discharge(80, DIAS_ESTA=1),
+        *discharge(20, DIAS_ESTA=16, DIAG_INI="F200", AFECPRIN="F200"),
+        *discharge(50, TIPSERV=2, DIAS_ESTA=0),  # corta estancia: no cuenta
+    ]})
+    result = stays.analyze(CONFIG, con)
+    assert result["by_year"]["long_stay_days_pct"].iloc[0] == pytest.approx(80)
+    chapters = result["by_chapter"].set_index("chapter")
+    assert chapters.loc["Mental health", "stays_pct"] == pytest.approx(20)
+    assert chapters.loc["Mental health", "bed_days_pct"] == pytest.approx(80)
 
 
 # --- Modelo ---

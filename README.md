@@ -9,6 +9,8 @@ The result is one JSON file with KPIs, charts, highlights, limitations and model
 
 ## Results: length of stay
 
+- Stays over 7 days are 13.3% of stays in 2025 but use 53.8% of bed-days.
+- Pregnancy and childbirth is 33.4% of stays but 14.1% of bed-days. Mental health is 1.4% of stays and 4.4% of bed-days.
 - Stays over 7 days went from 12.2% in 2023 to 13.3% in 2025. With the 2023 mix of diagnoses, 2025 would be 12.6%, so more than half of the rise comes from a change in who is hospitalized, mainly fewer births.
 - Pregnancy and childbirth is the top reason for hospitalization, with 27.5% of discharges in 2025.
 - Mental health has the highest share of long stays: 57.7% in 2025.

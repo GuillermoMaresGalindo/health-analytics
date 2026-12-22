@@ -16,7 +16,13 @@
    "delta": 1.0
   },
   {
-   "label": "Same, with the 2023 mix of diagnoses",
+   "label": "Bed-days used by those stays in 2025",
+   "value": 53.8,
+   "unit": "%",
+   "delta": 1.3
+  },
+  {
+   "label": "Stays over 7 days, with the 2023 mix of diagnoses",
    "value": 12.6,
    "unit": "%",
    "delta": 0.4
@@ -456,6 +462,403 @@
      "chapter": "Special codes (includes COVID-19)",
      "share_pct": 0.0,
      "discharges": 1043
+    }
+   ]
+  },
+  {
+   "id": "bed_days",
+   "type": "bar",
+   "title": "Who is admitted and who uses the beds (%)",
+   "x": "chapter",
+   "series": [
+    {
+     "key": "stays_pct",
+     "label": "Share of stays"
+    },
+    {
+     "key": "bed_days_pct",
+     "label": "Share of bed-days"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "chapter": "Pregnancy and childbirth",
+     "stays_pct": 36.6,
+     "bed_days_pct": 15.8
+    },
+    {
+     "year": 2023,
+     "chapter": "Injuries and poisoning",
+     "stays_pct": 9.2,
+     "bed_days_pct": 13.3
+    },
+    {
+     "year": 2023,
+     "chapter": "Newborn conditions",
+     "stays_pct": 4.8,
+     "bed_days_pct": 11.5
+    },
+    {
+     "year": 2023,
+     "chapter": "Digestive system",
+     "stays_pct": 11.6,
+     "bed_days_pct": 11.0
+    },
+    {
+     "year": 2023,
+     "chapter": "Respiratory system",
+     "stays_pct": 4.4,
+     "bed_days_pct": 6.6
+    },
+    {
+     "year": 2023,
+     "chapter": "Cancer and other tumors",
+     "stays_pct": 5.7,
+     "bed_days_pct": 6.6
+    },
+    {
+     "year": 2023,
+     "chapter": "Kidney, urinary and genital",
+     "stays_pct": 6.3,
+     "bed_days_pct": 6.1
+    },
+    {
+     "year": 2023,
+     "chapter": "Circulatory system",
+     "stays_pct": 3.7,
+     "bed_days_pct": 5.0
+    },
+    {
+     "year": 2023,
+     "chapter": "Endocrine and metabolic",
+     "stays_pct": 3.5,
+     "bed_days_pct": 4.5
+    },
+    {
+     "year": 2023,
+     "chapter": "Mental health",
+     "stays_pct": 1.3,
+     "bed_days_pct": 4.4
+    },
+    {
+     "year": 2023,
+     "chapter": "Infectious diseases",
+     "stays_pct": 2.6,
+     "bed_days_pct": 3.4
+    },
+    {
+     "year": 2023,
+     "chapter": "Congenital conditions",
+     "stays_pct": 1.1,
+     "bed_days_pct": 2.0
+    },
+    {
+     "year": 2023,
+     "chapter": "Symptoms and abnormal findings",
+     "stays_pct": 1.7,
+     "bed_days_pct": 1.9
+    },
+    {
+     "year": 2023,
+     "chapter": "Nervous system",
+     "stays_pct": 1.0,
+     "bed_days_pct": 1.7
+    },
+    {
+     "year": 2023,
+     "chapter": "Health services and checkups",
+     "stays_pct": 2.7,
+     "bed_days_pct": 1.6
+    },
+    {
+     "year": 2023,
+     "chapter": "Skin",
+     "stays_pct": 1.0,
+     "bed_days_pct": 1.6
+    },
+    {
+     "year": 2023,
+     "chapter": "Musculoskeletal",
+     "stays_pct": 1.3,
+     "bed_days_pct": 1.5
+    },
+    {
+     "year": 2023,
+     "chapter": "Blood and immune system",
+     "stays_pct": 0.8,
+     "bed_days_pct": 1.0
+    },
+    {
+     "year": 2023,
+     "chapter": "Special codes (includes COVID-19)",
+     "stays_pct": 0.1,
+     "bed_days_pct": 0.3
+    },
+    {
+     "year": 2023,
+     "chapter": "Eye",
+     "stays_pct": 0.5,
+     "bed_days_pct": 0.2
+    },
+    {
+     "year": 2023,
+     "chapter": "Ear",
+     "stays_pct": 0.1,
+     "bed_days_pct": 0.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Pregnancy and childbirth",
+     "stays_pct": 34.2,
+     "bed_days_pct": 14.7
+    },
+    {
+     "year": 2024,
+     "chapter": "Injuries and poisoning",
+     "stays_pct": 9.7,
+     "bed_days_pct": 13.4
+    },
+    {
+     "year": 2024,
+     "chapter": "Newborn conditions",
+     "stays_pct": 4.6,
+     "bed_days_pct": 11.2
+    },
+    {
+     "year": 2024,
+     "chapter": "Digestive system",
+     "stays_pct": 12.1,
+     "bed_days_pct": 11.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Cancer and other tumors",
+     "stays_pct": 5.5,
+     "bed_days_pct": 6.8
+    },
+    {
+     "year": 2024,
+     "chapter": "Kidney, urinary and genital",
+     "stays_pct": 7.0,
+     "bed_days_pct": 6.6
+    },
+    {
+     "year": 2024,
+     "chapter": "Respiratory system",
+     "stays_pct": 4.5,
+     "bed_days_pct": 6.6
+    },
+    {
+     "year": 2024,
+     "chapter": "Circulatory system",
+     "stays_pct": 4.0,
+     "bed_days_pct": 5.2
+    },
+    {
+     "year": 2024,
+     "chapter": "Endocrine and metabolic",
+     "stays_pct": 3.7,
+     "bed_days_pct": 4.5
+    },
+    {
+     "year": 2024,
+     "chapter": "Mental health",
+     "stays_pct": 1.3,
+     "bed_days_pct": 4.4
+    },
+    {
+     "year": 2024,
+     "chapter": "Infectious diseases",
+     "stays_pct": 3.5,
+     "bed_days_pct": 4.0
+    },
+    {
+     "year": 2024,
+     "chapter": "Congenital conditions",
+     "stays_pct": 1.2,
+     "bed_days_pct": 2.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Nervous system",
+     "stays_pct": 1.2,
+     "bed_days_pct": 1.9
+    },
+    {
+     "year": 2024,
+     "chapter": "Musculoskeletal",
+     "stays_pct": 1.5,
+     "bed_days_pct": 1.7
+    },
+    {
+     "year": 2024,
+     "chapter": "Skin",
+     "stays_pct": 1.2,
+     "bed_days_pct": 1.7
+    },
+    {
+     "year": 2024,
+     "chapter": "Health services and checkups",
+     "stays_pct": 2.2,
+     "bed_days_pct": 1.4
+    },
+    {
+     "year": 2024,
+     "chapter": "Symptoms and abnormal findings",
+     "stays_pct": 1.0,
+     "bed_days_pct": 1.2
+    },
+    {
+     "year": 2024,
+     "chapter": "Blood and immune system",
+     "stays_pct": 0.8,
+     "bed_days_pct": 1.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Eye",
+     "stays_pct": 0.6,
+     "bed_days_pct": 0.2
+    },
+    {
+     "year": 2024,
+     "chapter": "Special codes (includes COVID-19)",
+     "stays_pct": 0.1,
+     "bed_days_pct": 0.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Ear",
+     "stays_pct": 0.1,
+     "bed_days_pct": 0.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Injuries and poisoning",
+     "stays_pct": 10.2,
+     "bed_days_pct": 14.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Pregnancy and childbirth",
+     "stays_pct": 33.4,
+     "bed_days_pct": 14.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Digestive system",
+     "stays_pct": 12.5,
+     "bed_days_pct": 11.4
+    },
+    {
+     "year": 2025,
+     "chapter": "Newborn conditions",
+     "stays_pct": 4.7,
+     "bed_days_pct": 11.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Respiratory system",
+     "stays_pct": 4.8,
+     "bed_days_pct": 7.0
+    },
+    {
+     "year": 2025,
+     "chapter": "Kidney, urinary and genital",
+     "stays_pct": 7.5,
+     "bed_days_pct": 7.0
+    },
+    {
+     "year": 2025,
+     "chapter": "Cancer and other tumors",
+     "stays_pct": 5.6,
+     "bed_days_pct": 6.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Circulatory system",
+     "stays_pct": 4.3,
+     "bed_days_pct": 5.5
+    },
+    {
+     "year": 2025,
+     "chapter": "Endocrine and metabolic",
+     "stays_pct": 3.8,
+     "bed_days_pct": 4.5
+    },
+    {
+     "year": 2025,
+     "chapter": "Mental health",
+     "stays_pct": 1.4,
+     "bed_days_pct": 4.4
+    },
+    {
+     "year": 2025,
+     "chapter": "Infectious diseases",
+     "stays_pct": 2.2,
+     "bed_days_pct": 3.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Congenital conditions",
+     "stays_pct": 1.2,
+     "bed_days_pct": 2.0
+    },
+    {
+     "year": 2025,
+     "chapter": "Musculoskeletal",
+     "stays_pct": 1.6,
+     "bed_days_pct": 1.9
+    },
+    {
+     "year": 2025,
+     "chapter": "Nervous system",
+     "stays_pct": 1.3,
+     "bed_days_pct": 1.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Skin",
+     "stays_pct": 1.3,
+     "bed_days_pct": 1.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Health services and checkups",
+     "stays_pct": 1.9,
+     "bed_days_pct": 1.2
+    },
+    {
+     "year": 2025,
+     "chapter": "Blood and immune system",
+     "stays_pct": 0.8,
+     "bed_days_pct": 1.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Symptoms and abnormal findings",
+     "stays_pct": 0.7,
+     "bed_days_pct": 0.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Eye",
+     "stays_pct": 0.6,
+     "bed_days_pct": 0.2
+    },
+    {
+     "year": 2025,
+     "chapter": "Ear",
+     "stays_pct": 0.1,
+     "bed_days_pct": 0.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Special codes (includes COVID-19)",
+     "stays_pct": 0.0,
+     "bed_days_pct": 0.1
     }
    ]
   },
@@ -1407,6 +1810,7 @@
   }
  ],
  "highlights": [
+  "Stays over 7 days were 13.3% of stays in 2025 but used 53.8% of bed-days.",
   "The top reason for hospitalization in 2025 was pregnancy and childbirth, with 27.5% of discharges.",
   "Stays over 7 days went from 12.2% in 2023 to 13.3% in 2025. With the same mix of diagnoses, 2025 would be 12.6%.",
   "Mental health had the highest share of long stays in 2025: 57.7%.",

@@ -38,12 +38,16 @@ SELECT
     avg(stay_days) FILTER (NOT short_stay_service) AS mean_days,
     100 * avg(long_stay::INTEGER) FILTER (NOT short_stay_service) AS long_stay_pct,
     any_value(same_mix_pct) AS same_mix_pct,
+    100 * sum(stay_days) FILTER (long_stay AND NOT short_stay_service)
+        / sum(stay_days) FILTER (NOT short_stay_service) AS long_stay_days_pct,
     100 * avg(died::INTEGER) AS died_pct
 FROM discharges
 JOIN same_mix USING (year)
 GROUP BY year
 ORDER BY year;
 
+-- stays_pct y bed_days_pct comparan quién ingresa con quién ocupa las camas. Solo cuentan la
+-- hospitalización normal, así que stays_pct no es igual a share_pct (todos los egresos).
 CREATE VIEW by_chapter AS
 SELECT
     year,
@@ -52,7 +56,11 @@ SELECT
     100 * count(*) / sum(count(*)) OVER (PARTITION BY year) AS share_pct,
     median(stay_days) FILTER (NOT short_stay_service) AS median_days,
     avg(stay_days) FILTER (NOT short_stay_service) AS mean_days,
-    100 * avg(long_stay::INTEGER) FILTER (NOT short_stay_service) AS long_stay_pct
+    100 * avg(long_stay::INTEGER) FILTER (NOT short_stay_service) AS long_stay_pct,
+    100 * count(*) FILTER (NOT short_stay_service)
+        / sum(count(*) FILTER (NOT short_stay_service)) OVER (PARTITION BY year) AS stays_pct,
+    100 * sum(stay_days) FILTER (NOT short_stay_service)
+        / sum(sum(stay_days) FILTER (NOT short_stay_service)) OVER (PARTITION BY year) AS bed_days_pct
 FROM discharges
 GROUP BY year, main_chapter
 HAVING count(*) FILTER (NOT short_stay_service) >= getvariable('min_group')
