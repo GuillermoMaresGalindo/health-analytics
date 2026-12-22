@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from src import dgis, discharges
+from src import dgis, discharges, stays
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
@@ -12,7 +12,7 @@ SAMPLE = ROOT / "data" / "sample"
 
 def main():
     parser = argparse.ArgumentParser(description="Egresos hospitalarios de México")
-    parser.add_argument("module", choices=["data", "all"])
+    parser.add_argument("module", choices=["data", "stays", "all"])
     parser.add_argument("--sample", action="store_true", help="usa data/sample/, sin red")
     args = parser.parse_args()
 
@@ -22,6 +22,8 @@ def main():
             dgis.download(year, RAW)
     con = discharges.load(config, SAMPLE if args.sample else RAW)
     discharges.print_quality(con)
+    if args.module in ("stays", "all"):
+        stays.print_summary(stays.analyze(config, con))
 
 
 if __name__ == "__main__":
