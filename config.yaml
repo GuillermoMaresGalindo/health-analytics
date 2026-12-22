@@ -1,1 +1,4 @@
 seed: 42
+years: [2023, 2024, 2025]
+max_stay_days: 365   # una estancia mayor se descarta como extrema
+long_stay_days: 7    # "estancia larga" = más de 7 días
