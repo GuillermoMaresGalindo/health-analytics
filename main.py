@@ -3,16 +3,18 @@ from pathlib import Path
 
 import yaml
 
-from src import dgis, discharges, model, stays
+from src import dgis, discharges, insights, model, stays
 
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
 SAMPLE = ROOT / "data" / "sample"
+OUTPUT = ROOT / "output"
 
 
 def main():
     parser = argparse.ArgumentParser(description="Egresos hospitalarios de México")
-    parser.add_argument("module", choices=["data", "stays", "model", "all"])
+    parser.add_argument("module", choices=["data", "stays", "model", "all"],
+                        help="solo `all` escribe el JSON, porque combina los dos análisis")
     parser.add_argument("--sample", action="store_true", help="usa data/sample/, sin red")
     args = parser.parse_args()
 
@@ -23,9 +25,18 @@ def main():
     con = discharges.load(config, SAMPLE if args.sample else RAW)
     discharges.print_quality(con)
     if args.module in ("stays", "all"):
-        stays.print_summary(stays.analyze(config, con))
+        stays_result = stays.analyze(config, con)
+        stays.print_summary(stays_result)
     if args.module in ("model", "all"):
-        model.print_summary(model.analyze(config, con))
+        model_result = model.analyze(config, con)
+        model.print_summary(model_result)
+    if args.module == "all":
+        # La muestra va a una carpeta aparte para no pisar los resultados reales.
+        output = OUTPUT / "sample" if args.sample else OUTPUT
+        source = "sample" if args.sample else "dgis"
+        insights.write(
+            insights.build_health(stays_result, model_result, config, source), output / "health.json"
+        )
 
 
 if __name__ == "__main__":

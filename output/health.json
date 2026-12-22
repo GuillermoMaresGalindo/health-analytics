@@ -1,0 +1,1522 @@
+{
+ "project": "health-analytics",
+ "generated_at": "2026-12-21",
+ "source": "dgis",
+ "kpis": [
+  {
+   "label": "Hospital discharges analyzed",
+   "value": 7836579,
+   "unit": "",
+   "delta": null
+  },
+  {
+   "label": "Stays over 7 days in 2025",
+   "value": 13.3,
+   "unit": "%",
+   "delta": 1.0
+  },
+  {
+   "label": "Same, with the 2023 mix of diagnoses",
+   "value": 12.6,
+   "unit": "%",
+   "delta": 0.4
+  },
+  {
+   "label": "Model ROC AUC on 2025",
+   "value": 0.773,
+   "unit": "",
+   "delta": null
+  }
+ ],
+ "charts": [
+  {
+   "id": "long_stays",
+   "type": "line",
+   "title": "Stays over 7 days (%)",
+   "x": "year",
+   "series": [
+    {
+     "key": "long_stay_pct",
+     "label": "Observed"
+    },
+    {
+     "key": "same_mix_pct",
+     "label": "With the 2023 mix of diagnoses"
+    }
+   ],
+   "filter_key": null,
+   "data": [
+    {
+     "year": 2023,
+     "long_stay_pct": 12.2,
+     "same_mix_pct": 12.2,
+     "discharges": 2590998
+    },
+    {
+     "year": 2024,
+     "long_stay_pct": 12.6,
+     "same_mix_pct": 12.2,
+     "discharges": 2648967
+    },
+    {
+     "year": 2025,
+     "long_stay_pct": 13.3,
+     "same_mix_pct": 12.6,
+     "discharges": 2596614
+    }
+   ]
+  },
+  {
+   "id": "causes",
+   "type": "bar",
+   "title": "Reasons for hospitalization (% of discharges)",
+   "x": "chapter",
+   "series": [
+    {
+     "key": "share_pct",
+     "label": "Share of discharges"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "chapter": "Pregnancy and childbirth",
+     "share_pct": 31.5,
+     "discharges": 817182
+    },
+    {
+     "year": 2023,
+     "chapter": "Digestive system",
+     "share_pct": 10.6,
+     "discharges": 274237
+    },
+    {
+     "year": 2023,
+     "chapter": "Cancer and other tumors",
+     "share_pct": 10.3,
+     "discharges": 267830
+    },
+    {
+     "year": 2023,
+     "chapter": "Kidney, urinary and genital",
+     "share_pct": 9.0,
+     "discharges": 232504
+    },
+    {
+     "year": 2023,
+     "chapter": "Injuries and poisoning",
+     "share_pct": 8.3,
+     "discharges": 215440
+    },
+    {
+     "year": 2023,
+     "chapter": "Health services and checkups",
+     "share_pct": 4.6,
+     "discharges": 119571
+    },
+    {
+     "year": 2023,
+     "chapter": "Newborn conditions",
+     "share_pct": 4.1,
+     "discharges": 105903
+    },
+    {
+     "year": 2023,
+     "chapter": "Respiratory system",
+     "share_pct": 3.9,
+     "discharges": 100955
+    },
+    {
+     "year": 2023,
+     "chapter": "Circulatory system",
+     "share_pct": 3.3,
+     "discharges": 85658
+    },
+    {
+     "year": 2023,
+     "chapter": "Endocrine and metabolic",
+     "share_pct": 3.2,
+     "discharges": 81640
+    },
+    {
+     "year": 2023,
+     "chapter": "Infectious diseases",
+     "share_pct": 2.3,
+     "discharges": 60421
+    },
+    {
+     "year": 2023,
+     "chapter": "Symptoms and abnormal findings",
+     "share_pct": 1.5,
+     "discharges": 39635
+    },
+    {
+     "year": 2023,
+     "chapter": "Musculoskeletal",
+     "share_pct": 1.2,
+     "discharges": 32160
+    },
+    {
+     "year": 2023,
+     "chapter": "Mental health",
+     "share_pct": 1.1,
+     "discharges": 29233
+    },
+    {
+     "year": 2023,
+     "chapter": "Congenital conditions",
+     "share_pct": 1.1,
+     "discharges": 27489
+    },
+    {
+     "year": 2023,
+     "chapter": "Skin",
+     "share_pct": 1.0,
+     "discharges": 26838
+    },
+    {
+     "year": 2023,
+     "chapter": "Eye",
+     "share_pct": 1.0,
+     "discharges": 26644
+    },
+    {
+     "year": 2023,
+     "chapter": "Nervous system",
+     "share_pct": 0.9,
+     "discharges": 23297
+    },
+    {
+     "year": 2023,
+     "chapter": "Blood and immune system",
+     "share_pct": 0.7,
+     "discharges": 19291
+    },
+    {
+     "year": 2023,
+     "chapter": "Special codes (includes COVID-19)",
+     "share_pct": 0.1,
+     "discharges": 3004
+    },
+    {
+     "year": 2023,
+     "chapter": "Ear",
+     "share_pct": 0.1,
+     "discharges": 2066
+    },
+    {
+     "year": 2024,
+     "chapter": "Pregnancy and childbirth",
+     "share_pct": 28.9,
+     "discharges": 764878
+    },
+    {
+     "year": 2024,
+     "chapter": "Digestive system",
+     "share_pct": 11.0,
+     "discharges": 290155
+    },
+    {
+     "year": 2024,
+     "chapter": "Cancer and other tumors",
+     "share_pct": 10.0,
+     "discharges": 263649
+    },
+    {
+     "year": 2024,
+     "chapter": "Kidney, urinary and genital",
+     "share_pct": 9.7,
+     "discharges": 257204
+    },
+    {
+     "year": 2024,
+     "chapter": "Injuries and poisoning",
+     "share_pct": 8.5,
+     "discharges": 226457
+    },
+    {
+     "year": 2024,
+     "chapter": "Health services and checkups",
+     "share_pct": 5.3,
+     "discharges": 139962
+    },
+    {
+     "year": 2024,
+     "chapter": "Newborn conditions",
+     "share_pct": 3.9,
+     "discharges": 103272
+    },
+    {
+     "year": 2024,
+     "chapter": "Respiratory system",
+     "share_pct": 3.9,
+     "discharges": 102616
+    },
+    {
+     "year": 2024,
+     "chapter": "Circulatory system",
+     "share_pct": 3.6,
+     "discharges": 96524
+    },
+    {
+     "year": 2024,
+     "chapter": "Endocrine and metabolic",
+     "share_pct": 3.3,
+     "discharges": 87132
+    },
+    {
+     "year": 2024,
+     "chapter": "Infectious diseases",
+     "share_pct": 3.0,
+     "discharges": 80364
+    },
+    {
+     "year": 2024,
+     "chapter": "Musculoskeletal",
+     "share_pct": 1.4,
+     "discharges": 36369
+    },
+    {
+     "year": 2024,
+     "chapter": "Mental health",
+     "share_pct": 1.2,
+     "discharges": 32720
+    },
+    {
+     "year": 2024,
+     "chapter": "Eye",
+     "share_pct": 1.2,
+     "discharges": 30623
+    },
+    {
+     "year": 2024,
+     "chapter": "Skin",
+     "share_pct": 1.1,
+     "discharges": 30454
+    },
+    {
+     "year": 2024,
+     "chapter": "Congenital conditions",
+     "share_pct": 1.1,
+     "discharges": 28929
+    },
+    {
+     "year": 2024,
+     "chapter": "Nervous system",
+     "share_pct": 1.1,
+     "discharges": 27822
+    },
+    {
+     "year": 2024,
+     "chapter": "Symptoms and abnormal findings",
+     "share_pct": 0.9,
+     "discharges": 24623
+    },
+    {
+     "year": 2024,
+     "chapter": "Blood and immune system",
+     "share_pct": 0.8,
+     "discharges": 21165
+    },
+    {
+     "year": 2024,
+     "chapter": "Ear",
+     "share_pct": 0.1,
+     "discharges": 2572
+    },
+    {
+     "year": 2024,
+     "chapter": "Special codes (includes COVID-19)",
+     "share_pct": 0.1,
+     "discharges": 1477
+    },
+    {
+     "year": 2025,
+     "chapter": "Pregnancy and childbirth",
+     "share_pct": 27.5,
+     "discharges": 714599
+    },
+    {
+     "year": 2025,
+     "chapter": "Digestive system",
+     "share_pct": 11.1,
+     "discharges": 287419
+    },
+    {
+     "year": 2025,
+     "chapter": "Kidney, urinary and genital",
+     "share_pct": 10.2,
+     "discharges": 266060
+    },
+    {
+     "year": 2025,
+     "chapter": "Cancer and other tumors",
+     "share_pct": 10.0,
+     "discharges": 259152
+    },
+    {
+     "year": 2025,
+     "chapter": "Injuries and poisoning",
+     "share_pct": 8.8,
+     "discharges": 228850
+    },
+    {
+     "year": 2025,
+     "chapter": "Health services and checkups",
+     "share_pct": 5.9,
+     "discharges": 152953
+    },
+    {
+     "year": 2025,
+     "chapter": "Respiratory system",
+     "share_pct": 4.1,
+     "discharges": 105822
+    },
+    {
+     "year": 2025,
+     "chapter": "Circulatory system",
+     "share_pct": 4.0,
+     "discharges": 104015
+    },
+    {
+     "year": 2025,
+     "chapter": "Newborn conditions",
+     "share_pct": 3.9,
+     "discharges": 101074
+    },
+    {
+     "year": 2025,
+     "chapter": "Endocrine and metabolic",
+     "share_pct": 3.3,
+     "discharges": 86521
+    },
+    {
+     "year": 2025,
+     "chapter": "Infectious diseases",
+     "share_pct": 1.9,
+     "discharges": 48941
+    },
+    {
+     "year": 2025,
+     "chapter": "Musculoskeletal",
+     "share_pct": 1.5,
+     "discharges": 40067
+    },
+    {
+     "year": 2025,
+     "chapter": "Eye",
+     "share_pct": 1.4,
+     "discharges": 35486
+    },
+    {
+     "year": 2025,
+     "chapter": "Mental health",
+     "share_pct": 1.3,
+     "discharges": 33521
+    },
+    {
+     "year": 2025,
+     "chapter": "Skin",
+     "share_pct": 1.2,
+     "discharges": 32159
+    },
+    {
+     "year": 2025,
+     "chapter": "Nervous system",
+     "share_pct": 1.1,
+     "discharges": 28509
+    },
+    {
+     "year": 2025,
+     "chapter": "Congenital conditions",
+     "share_pct": 1.1,
+     "discharges": 27955
+    },
+    {
+     "year": 2025,
+     "chapter": "Blood and immune system",
+     "share_pct": 0.8,
+     "discharges": 20750
+    },
+    {
+     "year": 2025,
+     "chapter": "Symptoms and abnormal findings",
+     "share_pct": 0.7,
+     "discharges": 19284
+    },
+    {
+     "year": 2025,
+     "chapter": "Ear",
+     "share_pct": 0.1,
+     "discharges": 2434
+    },
+    {
+     "year": 2025,
+     "chapter": "Special codes (includes COVID-19)",
+     "share_pct": 0.0,
+     "discharges": 1043
+    }
+   ]
+  },
+  {
+   "id": "long_stays_by_cause",
+   "type": "bar",
+   "title": "Stays over 7 days by reason (%)",
+   "x": "chapter",
+   "series": [
+    {
+     "key": "long_stay_pct",
+     "label": "Over 7 days"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "chapter": "Mental health",
+     "long_stay_pct": 56.0,
+     "median_days": 10.0,
+     "mean_days": 14.1
+    },
+    {
+     "year": 2023,
+     "chapter": "Newborn conditions",
+     "long_stay_pct": 34.8,
+     "median_days": 5.0,
+     "mean_days": 9.9
+    },
+    {
+     "year": 2023,
+     "chapter": "Special codes (includes COVID-19)",
+     "long_stay_pct": 32.8,
+     "median_days": 5.0,
+     "mean_days": 7.8
+    },
+    {
+     "year": 2023,
+     "chapter": "Injuries and poisoning",
+     "long_stay_pct": 24.0,
+     "median_days": 3.0,
+     "mean_days": 5.9
+    },
+    {
+     "year": 2023,
+     "chapter": "Nervous system",
+     "long_stay_pct": 24.0,
+     "median_days": 3.0,
+     "mean_days": 6.9
+    },
+    {
+     "year": 2023,
+     "chapter": "Skin",
+     "long_stay_pct": 23.9,
+     "median_days": 3.0,
+     "mean_days": 6.1
+    },
+    {
+     "year": 2023,
+     "chapter": "Respiratory system",
+     "long_stay_pct": 23.1,
+     "median_days": 4.0,
+     "mean_days": 6.1
+    },
+    {
+     "year": 2023,
+     "chapter": "Congenital conditions",
+     "long_stay_pct": 22.9,
+     "median_days": 2.0,
+     "mean_days": 7.5
+    },
+    {
+     "year": 2023,
+     "chapter": "Circulatory system",
+     "long_stay_pct": 20.6,
+     "median_days": 3.0,
+     "mean_days": 5.5
+    },
+    {
+     "year": 2023,
+     "chapter": "Endocrine and metabolic",
+     "long_stay_pct": 19.0,
+     "median_days": 3.0,
+     "mean_days": 5.2
+    },
+    {
+     "year": 2023,
+     "chapter": "Blood and immune system",
+     "long_stay_pct": 18.4,
+     "median_days": 3.0,
+     "mean_days": 5.4
+    },
+    {
+     "year": 2023,
+     "chapter": "Infectious diseases",
+     "long_stay_pct": 16.7,
+     "median_days": 3.0,
+     "mean_days": 5.2
+    },
+    {
+     "year": 2023,
+     "chapter": "Cancer and other tumors",
+     "long_stay_pct": 15.0,
+     "median_days": 2.0,
+     "mean_days": 4.7
+    },
+    {
+     "year": 2023,
+     "chapter": "Symptoms and abnormal findings",
+     "long_stay_pct": 14.9,
+     "median_days": 2.0,
+     "mean_days": 4.7
+    },
+    {
+     "year": 2023,
+     "chapter": "Musculoskeletal",
+     "long_stay_pct": 14.8,
+     "median_days": 2.0,
+     "mean_days": 4.8
+    },
+    {
+     "year": 2023,
+     "chapter": "Kidney, urinary and genital",
+     "long_stay_pct": 12.6,
+     "median_days": 2.0,
+     "mean_days": 3.9
+    },
+    {
+     "year": 2023,
+     "chapter": "Digestive system",
+     "long_stay_pct": 11.4,
+     "median_days": 2.0,
+     "mean_days": 3.9
+    },
+    {
+     "year": 2023,
+     "chapter": "Ear",
+     "long_stay_pct": 9.2,
+     "median_days": 1.0,
+     "mean_days": 3.2
+    },
+    {
+     "year": 2023,
+     "chapter": "Health services and checkups",
+     "long_stay_pct": 5.5,
+     "median_days": 1.0,
+     "mean_days": 2.5
+    },
+    {
+     "year": 2023,
+     "chapter": "Eye",
+     "long_stay_pct": 2.7,
+     "median_days": 1.0,
+     "mean_days": 1.7
+    },
+    {
+     "year": 2023,
+     "chapter": "Pregnancy and childbirth",
+     "long_stay_pct": 0.7,
+     "median_days": 1.0,
+     "mean_days": 1.8
+    },
+    {
+     "year": 2024,
+     "chapter": "Mental health",
+     "long_stay_pct": 55.7,
+     "median_days": 9.0,
+     "mean_days": 13.8
+    },
+    {
+     "year": 2024,
+     "chapter": "Newborn conditions",
+     "long_stay_pct": 35.6,
+     "median_days": 5.0,
+     "mean_days": 10.0
+    },
+    {
+     "year": 2024,
+     "chapter": "Special codes (includes COVID-19)",
+     "long_stay_pct": 26.5,
+     "median_days": 4.0,
+     "mean_days": 6.9
+    },
+    {
+     "year": 2024,
+     "chapter": "Skin",
+     "long_stay_pct": 24.3,
+     "median_days": 3.0,
+     "mean_days": 6.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Injuries and poisoning",
+     "long_stay_pct": 23.4,
+     "median_days": 3.0,
+     "mean_days": 5.8
+    },
+    {
+     "year": 2024,
+     "chapter": "Congenital conditions",
+     "long_stay_pct": 23.4,
+     "median_days": 2.0,
+     "mean_days": 7.6
+    },
+    {
+     "year": 2024,
+     "chapter": "Respiratory system",
+     "long_stay_pct": 23.2,
+     "median_days": 4.0,
+     "mean_days": 6.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Nervous system",
+     "long_stay_pct": 22.8,
+     "median_days": 3.0,
+     "mean_days": 6.5
+    },
+    {
+     "year": 2024,
+     "chapter": "Circulatory system",
+     "long_stay_pct": 19.5,
+     "median_days": 3.0,
+     "mean_days": 5.4
+    },
+    {
+     "year": 2024,
+     "chapter": "Blood and immune system",
+     "long_stay_pct": 18.7,
+     "median_days": 3.0,
+     "mean_days": 5.4
+    },
+    {
+     "year": 2024,
+     "chapter": "Endocrine and metabolic",
+     "long_stay_pct": 18.2,
+     "median_days": 3.0,
+     "mean_days": 5.0
+    },
+    {
+     "year": 2024,
+     "chapter": "Symptoms and abnormal findings",
+     "long_stay_pct": 17.0,
+     "median_days": 2.0,
+     "mean_days": 5.0
+    },
+    {
+     "year": 2024,
+     "chapter": "Cancer and other tumors",
+     "long_stay_pct": 16.7,
+     "median_days": 3.0,
+     "mean_days": 5.1
+    },
+    {
+     "year": 2024,
+     "chapter": "Musculoskeletal",
+     "long_stay_pct": 15.4,
+     "median_days": 2.0,
+     "mean_days": 4.9
+    },
+    {
+     "year": 2024,
+     "chapter": "Infectious diseases",
+     "long_stay_pct": 13.9,
+     "median_days": 3.0,
+     "mean_days": 4.7
+    },
+    {
+     "year": 2024,
+     "chapter": "Kidney, urinary and genital",
+     "long_stay_pct": 12.5,
+     "median_days": 2.0,
+     "mean_days": 3.9
+    },
+    {
+     "year": 2024,
+     "chapter": "Digestive system",
+     "long_stay_pct": 11.1,
+     "median_days": 2.0,
+     "mean_days": 3.8
+    },
+    {
+     "year": 2024,
+     "chapter": "Ear",
+     "long_stay_pct": 8.3,
+     "median_days": 2.0,
+     "mean_days": 3.0
+    },
+    {
+     "year": 2024,
+     "chapter": "Health services and checkups",
+     "long_stay_pct": 6.4,
+     "median_days": 1.0,
+     "mean_days": 2.7
+    },
+    {
+     "year": 2024,
+     "chapter": "Eye",
+     "long_stay_pct": 2.6,
+     "median_days": 1.0,
+     "mean_days": 1.7
+    },
+    {
+     "year": 2024,
+     "chapter": "Pregnancy and childbirth",
+     "long_stay_pct": 0.8,
+     "median_days": 1.0,
+     "mean_days": 1.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Mental health",
+     "long_stay_pct": 57.7,
+     "median_days": 10.0,
+     "mean_days": 13.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Newborn conditions",
+     "long_stay_pct": 36.3,
+     "median_days": 5.0,
+     "mean_days": 10.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Injuries and poisoning",
+     "long_stay_pct": 24.5,
+     "median_days": 3.0,
+     "mean_days": 5.9
+    },
+    {
+     "year": 2025,
+     "chapter": "Skin",
+     "long_stay_pct": 24.1,
+     "median_days": 3.0,
+     "mean_days": 6.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Special codes (includes COVID-19)",
+     "long_stay_pct": 23.5,
+     "median_days": 3.0,
+     "mean_days": 5.6
+    },
+    {
+     "year": 2025,
+     "chapter": "Respiratory system",
+     "long_stay_pct": 23.4,
+     "median_days": 4.0,
+     "mean_days": 6.1
+    },
+    {
+     "year": 2025,
+     "chapter": "Congenital conditions",
+     "long_stay_pct": 22.7,
+     "median_days": 2.0,
+     "mean_days": 7.4
+    },
+    {
+     "year": 2025,
+     "chapter": "Infectious diseases",
+     "long_stay_pct": 22.1,
+     "median_days": 3.0,
+     "mean_days": 6.0
+    },
+    {
+     "year": 2025,
+     "chapter": "Nervous system",
+     "long_stay_pct": 21.3,
+     "median_days": 3.0,
+     "mean_days": 6.2
+    },
+    {
+     "year": 2025,
+     "chapter": "Circulatory system",
+     "long_stay_pct": 19.5,
+     "median_days": 3.0,
+     "mean_days": 5.4
+    },
+    {
+     "year": 2025,
+     "chapter": "Blood and immune system",
+     "long_stay_pct": 19.4,
+     "median_days": 3.0,
+     "mean_days": 5.5
+    },
+    {
+     "year": 2025,
+     "chapter": "Endocrine and metabolic",
+     "long_stay_pct": 18.1,
+     "median_days": 3.0,
+     "mean_days": 5.0
+    },
+    {
+     "year": 2025,
+     "chapter": "Cancer and other tumors",
+     "long_stay_pct": 17.2,
+     "median_days": 3.0,
+     "mean_days": 5.2
+    },
+    {
+     "year": 2025,
+     "chapter": "Musculoskeletal",
+     "long_stay_pct": 15.4,
+     "median_days": 2.0,
+     "mean_days": 4.9
+    },
+    {
+     "year": 2025,
+     "chapter": "Symptoms and abnormal findings",
+     "long_stay_pct": 15.4,
+     "median_days": 2.0,
+     "mean_days": 4.6
+    },
+    {
+     "year": 2025,
+     "chapter": "Kidney, urinary and genital",
+     "long_stay_pct": 12.9,
+     "median_days": 2.0,
+     "mean_days": 4.0
+    },
+    {
+     "year": 2025,
+     "chapter": "Digestive system",
+     "long_stay_pct": 11.5,
+     "median_days": 2.0,
+     "mean_days": 3.9
+    },
+    {
+     "year": 2025,
+     "chapter": "Ear",
+     "long_stay_pct": 8.4,
+     "median_days": 2.0,
+     "mean_days": 3.2
+    },
+    {
+     "year": 2025,
+     "chapter": "Health services and checkups",
+     "long_stay_pct": 6.8,
+     "median_days": 1.0,
+     "mean_days": 2.7
+    },
+    {
+     "year": 2025,
+     "chapter": "Eye",
+     "long_stay_pct": 2.8,
+     "median_days": 1.0,
+     "mean_days": 1.8
+    },
+    {
+     "year": 2025,
+     "chapter": "Pregnancy and childbirth",
+     "long_stay_pct": 0.8,
+     "median_days": 1.0,
+     "mean_days": 1.8
+    }
+   ]
+  },
+  {
+   "id": "long_stays_by_age",
+   "type": "bar",
+   "title": "Stays over 7 days by age and sex, without pregnancy (%)",
+   "x": "age_group",
+   "series": [
+    {
+     "key": "Men",
+     "label": "Men"
+    },
+    {
+     "key": "Women",
+     "label": "Women"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "age_group": "Under 1",
+     "Men": 31.1,
+     "Women": 30.3
+    },
+    {
+     "year": 2023,
+     "age_group": "1-17",
+     "Men": 12.8,
+     "Women": 12.5
+    },
+    {
+     "year": 2023,
+     "age_group": "18-29",
+     "Men": 21.9,
+     "Women": 11.3
+    },
+    {
+     "year": 2023,
+     "age_group": "30-44",
+     "Men": 22.9,
+     "Women": 12.0
+    },
+    {
+     "year": 2023,
+     "age_group": "45-59",
+     "Men": 22.8,
+     "Women": 15.6
+    },
+    {
+     "year": 2023,
+     "age_group": "60-74",
+     "Men": 20.9,
+     "Women": 18.8
+    },
+    {
+     "year": 2023,
+     "age_group": "75+",
+     "Men": 20.1,
+     "Women": 21.3
+    },
+    {
+     "year": 2024,
+     "age_group": "Under 1",
+     "Men": 31.9,
+     "Women": 31.4
+    },
+    {
+     "year": 2024,
+     "age_group": "1-17",
+     "Men": 12.8,
+     "Women": 12.8
+    },
+    {
+     "year": 2024,
+     "age_group": "18-29",
+     "Men": 21.9,
+     "Women": 11.5
+    },
+    {
+     "year": 2024,
+     "age_group": "30-44",
+     "Men": 22.7,
+     "Women": 12.2
+    },
+    {
+     "year": 2024,
+     "age_group": "45-59",
+     "Men": 22.1,
+     "Women": 15.7
+    },
+    {
+     "year": 2024,
+     "age_group": "60-74",
+     "Men": 20.7,
+     "Women": 18.3
+    },
+    {
+     "year": 2024,
+     "age_group": "75+",
+     "Men": 19.5,
+     "Women": 20.4
+    },
+    {
+     "year": 2025,
+     "age_group": "Under 1",
+     "Men": 33.5,
+     "Women": 32.9
+    },
+    {
+     "year": 2025,
+     "age_group": "1-17",
+     "Men": 13.4,
+     "Women": 13.4
+    },
+    {
+     "year": 2025,
+     "age_group": "18-29",
+     "Men": 23.0,
+     "Women": 12.6
+    },
+    {
+     "year": 2025,
+     "age_group": "30-44",
+     "Men": 23.5,
+     "Women": 13.0
+    },
+    {
+     "year": 2025,
+     "age_group": "45-59",
+     "Men": 22.7,
+     "Women": 16.5
+    },
+    {
+     "year": 2025,
+     "age_group": "60-74",
+     "Men": 21.0,
+     "Women": 18.9
+    },
+    {
+     "year": 2025,
+     "age_group": "75+",
+     "Men": 20.2,
+     "Women": 21.1
+    }
+   ]
+  },
+  {
+   "id": "long_stays_by_state",
+   "type": "bar",
+   "title": "Adult stays over 7 days by state, 2023-2025 (%)",
+   "x": "state",
+   "series": [
+    {
+     "key": "adjusted_pct",
+     "label": "Adjusted"
+    },
+    {
+     "key": "long_stay_pct",
+     "label": "Observed"
+    }
+   ],
+   "filter_key": null,
+   "data": [
+    {
+     "state": "Baja California",
+     "adjusted_pct": 29.0,
+     "long_stay_pct": 28.5,
+     "discharges": 43427
+    },
+    {
+     "state": "Ciudad de México",
+     "adjusted_pct": 25.9,
+     "long_stay_pct": 27.3,
+     "discharges": 380954
+    },
+    {
+     "state": "Sonora",
+     "adjusted_pct": 24.7,
+     "long_stay_pct": 27.9,
+     "discharges": 62669
+    },
+    {
+     "state": "Querétaro",
+     "adjusted_pct": 23.9,
+     "long_stay_pct": 22.9,
+     "discharges": 35987
+    },
+    {
+     "state": "Durango",
+     "adjusted_pct": 22.8,
+     "long_stay_pct": 25.1,
+     "discharges": 41681
+    },
+    {
+     "state": "Baja California Sur",
+     "adjusted_pct": 22.4,
+     "long_stay_pct": 24.5,
+     "discharges": 22865
+    },
+    {
+     "state": "Nuevo León",
+     "adjusted_pct": 21.5,
+     "long_stay_pct": 22.6,
+     "discharges": 49603
+    },
+    {
+     "state": "Chihuahua",
+     "adjusted_pct": 21.1,
+     "long_stay_pct": 22.9,
+     "discharges": 90115
+    },
+    {
+     "state": "San Luis Potosí",
+     "adjusted_pct": 20.9,
+     "long_stay_pct": 21.6,
+     "discharges": 71596
+    },
+    {
+     "state": "Quintana Roo",
+     "adjusted_pct": 20.2,
+     "long_stay_pct": 20.5,
+     "discharges": 45218
+    },
+    {
+     "state": "Colima",
+     "adjusted_pct": 19.8,
+     "long_stay_pct": 20.6,
+     "discharges": 20393
+    },
+    {
+     "state": "Morelos",
+     "adjusted_pct": 19.6,
+     "long_stay_pct": 19.2,
+     "discharges": 39480
+    },
+    {
+     "state": "Veracruz",
+     "adjusted_pct": 19.4,
+     "long_stay_pct": 19.0,
+     "discharges": 224487
+    },
+    {
+     "state": "Estado de México",
+     "adjusted_pct": 18.7,
+     "long_stay_pct": 17.8,
+     "discharges": 239668
+    },
+    {
+     "state": "Tamaulipas",
+     "adjusted_pct": 18.7,
+     "long_stay_pct": 18.3,
+     "discharges": 90680
+    },
+    {
+     "state": "Guerrero",
+     "adjusted_pct": 18.0,
+     "long_stay_pct": 17.1,
+     "discharges": 63034
+    },
+    {
+     "state": "Nayarit",
+     "adjusted_pct": 17.8,
+     "long_stay_pct": 17.2,
+     "discharges": 28503
+    },
+    {
+     "state": "Yucatán",
+     "adjusted_pct": 17.7,
+     "long_stay_pct": 17.6,
+     "discharges": 87643
+    },
+    {
+     "state": "Jalisco",
+     "adjusted_pct": 16.9,
+     "long_stay_pct": 16.1,
+     "discharges": 201556
+    },
+    {
+     "state": "Campeche",
+     "adjusted_pct": 16.7,
+     "long_stay_pct": 15.9,
+     "discharges": 34336
+    },
+    {
+     "state": "Tabasco",
+     "adjusted_pct": 16.4,
+     "long_stay_pct": 15.8,
+     "discharges": 106256
+    },
+    {
+     "state": "Coahuila",
+     "adjusted_pct": 16.4,
+     "long_stay_pct": 16.2,
+     "discharges": 43377
+    },
+    {
+     "state": "Puebla",
+     "adjusted_pct": 16.3,
+     "long_stay_pct": 16.0,
+     "discharges": 128613
+    },
+    {
+     "state": "Sinaloa",
+     "adjusted_pct": 16.2,
+     "long_stay_pct": 16.0,
+     "discharges": 91384
+    },
+    {
+     "state": "Chiapas",
+     "adjusted_pct": 16.2,
+     "long_stay_pct": 15.2,
+     "discharges": 142052
+    },
+    {
+     "state": "Tlaxcala",
+     "adjusted_pct": 16.1,
+     "long_stay_pct": 15.5,
+     "discharges": 36495
+    },
+    {
+     "state": "Guanajuato",
+     "adjusted_pct": 16.0,
+     "long_stay_pct": 16.6,
+     "discharges": 207332
+    },
+    {
+     "state": "Zacatecas",
+     "adjusted_pct": 15.3,
+     "long_stay_pct": 15.8,
+     "discharges": 48770
+    },
+    {
+     "state": "Oaxaca",
+     "adjusted_pct": 14.6,
+     "long_stay_pct": 14.6,
+     "discharges": 88280
+    },
+    {
+     "state": "Michoacán",
+     "adjusted_pct": 14.3,
+     "long_stay_pct": 14.0,
+     "discharges": 111312
+    },
+    {
+     "state": "Hidalgo",
+     "adjusted_pct": 13.4,
+     "long_stay_pct": 13.4,
+     "discharges": 81791
+    },
+    {
+     "state": "Aguascalientes",
+     "adjusted_pct": 10.3,
+     "long_stay_pct": 10.2,
+     "discharges": 59889
+    }
+   ]
+  },
+  {
+   "id": "calibration",
+   "type": "line",
+   "title": "Predicted and observed long stays by risk group, 2025 (%)",
+   "x": "group",
+   "series": [
+    {
+     "key": "predicted_pct",
+     "label": "Predicted"
+    },
+    {
+     "key": "observed_pct",
+     "label": "Observed"
+    }
+   ],
+   "filter_key": null,
+   "data": [
+    {
+     "group": 1,
+     "rows": 102182,
+     "predicted_pct": 1.1,
+     "observed_pct": 1.1
+    },
+    {
+     "group": 2,
+     "rows": 102181,
+     "predicted_pct": 3.1,
+     "observed_pct": 3.3
+    },
+    {
+     "group": 3,
+     "rows": 102181,
+     "predicted_pct": 5.8,
+     "observed_pct": 6.9
+    },
+    {
+     "group": 4,
+     "rows": 102181,
+     "predicted_pct": 9.4,
+     "observed_pct": 11.0
+    },
+    {
+     "group": 5,
+     "rows": 102181,
+     "predicted_pct": 13.5,
+     "observed_pct": 15.2
+    },
+    {
+     "group": 6,
+     "rows": 102181,
+     "predicted_pct": 17.6,
+     "observed_pct": 17.9
+    },
+    {
+     "group": 7,
+     "rows": 102181,
+     "predicted_pct": 21.6,
+     "observed_pct": 21.6
+    },
+    {
+     "group": 8,
+     "rows": 102181,
+     "predicted_pct": 27.0,
+     "observed_pct": 27.0
+    },
+    {
+     "group": 9,
+     "rows": 102181,
+     "predicted_pct": 35.2,
+     "observed_pct": 34.4
+    },
+    {
+     "group": 10,
+     "rows": 102182,
+     "predicted_pct": 55.7,
+     "observed_pct": 55.0
+    }
+   ]
+  },
+  {
+   "id": "importance",
+   "type": "bar",
+   "title": "What the model relies on (drop in ROC AUC when shuffled)",
+   "x": "feature",
+   "series": [
+    {
+     "key": "auc_drop",
+     "label": "Drop in ROC AUC"
+    }
+   ],
+   "filter_key": null,
+   "data": [
+    {
+     "feature": "Diagnosis (ICD-10, 3 characters)",
+     "auc_drop": 0.196
+    },
+    {
+     "feature": "State",
+     "auc_drop": 0.032
+    },
+    {
+     "feature": "Where the patient came from",
+     "auc_drop": 0.024
+    },
+    {
+     "feature": "Diagnosis chapter",
+     "auc_drop": 0.009
+    },
+    {
+     "feature": "Insurance",
+     "auc_drop": 0.008
+    },
+    {
+     "feature": "Age",
+     "auc_drop": 0.006
+    },
+    {
+     "feature": "Sex",
+     "auc_drop": 0.002
+    },
+    {
+     "feature": "First or repeat visit",
+     "auc_drop": 0.001
+    },
+    {
+     "feature": "Month",
+     "auc_drop": 0.0
+    },
+    {
+     "feature": "Weekday",
+     "auc_drop": 0.0
+    }
+   ]
+  }
+ ],
+ "highlights": [
+  "The top reason for hospitalization in 2025 was pregnancy and childbirth, with 27.5% of discharges.",
+  "Stays over 7 days went from 12.2% in 2023 to 13.3% in 2025. With the same mix of diagnoses, 2025 would be 12.6%.",
+  "Mental health had the highest share of long stays in 2025: 57.7%.",
+  "Adjusted long stays range from 10.3% to 29.0% across states.",
+  "Of the 10% of patients the model rates as highest risk, 55% had a long stay, against 51% when using the diagnosis alone."
+ ],
+ "limitations": [
+  "Only hospitals run by the Ministry of Health. Social security and private hospitals are not included.",
+  "There is no patient identifier, so readmissions cannot be measured.",
+  "Deaths and transfers shorten a stay, so a short stay is not always a good outcome.",
+  "State values are adjusted for diagnosis, age and sex, but not for severity or type of hospital. They are not a quality ranking.",
+  "The admission diagnosis matches the final one in about 95% of cases, so it may have been recorded later. The model could look better here than it would in practice.",
+  "The model is a portfolio exercise, not a tool for clinical use."
+ ],
+ "model": {
+  "name": "Gradient boosted trees",
+  "target": "Stay longer than 7 days",
+  "population": "Adults in regular hospitalization, without pregnancy, childbirth or administrative admissions",
+  "train_year": 2023,
+  "validation_year": 2024,
+  "test_year": 2025,
+  "validation": [
+   {
+    "model": "Diagnosis rate only",
+    "roc_auc": 0.754,
+    "average_precision": 0.426,
+    "brier": 0.131,
+    "top10_precision_pct": 50.36,
+    "top10_recall_pct": 27.12
+   },
+   {
+    "model": "Logistic regression",
+    "roc_auc": 0.769,
+    "average_precision": 0.453,
+    "brier": 0.127,
+    "top10_precision_pct": 52.605,
+    "top10_recall_pct": 28.329
+   },
+   {
+    "model": "Gradient boosted trees",
+    "roc_auc": 0.78,
+    "average_precision": 0.476,
+    "brier": 0.125,
+    "top10_precision_pct": 54.583,
+    "top10_recall_pct": 29.395
+   }
+  ],
+  "test": [
+   {
+    "model": "Diagnosis rate only",
+    "roc_auc": 0.75,
+    "average_precision": 0.432,
+    "brier": 0.135,
+    "top10_precision_pct": 51.17,
+    "top10_recall_pct": 26.467
+   },
+   {
+    "model": "Gradient boosted trees",
+    "roc_auc": 0.773,
+    "average_precision": 0.474,
+    "brier": 0.13,
+    "top10_precision_pct": 54.998,
+    "top10_recall_pct": 28.446
+   }
+  ],
+  "by_age": [
+   {
+    "group": "18-29",
+    "rows": 164587,
+    "predicted_pct": 18.1,
+    "observed_pct": 18.5
+   },
+   {
+    "group": "30-44",
+    "rows": 240963,
+    "predicted_pct": 17.7,
+    "observed_pct": 18.3
+   },
+   {
+    "group": "45-59",
+    "rows": 284325,
+    "predicted_pct": 19.3,
+    "observed_pct": 19.6
+   },
+   {
+    "group": "60-74",
+    "rows": 220330,
+    "predicted_pct": 19.9,
+    "observed_pct": 20.0
+   },
+   {
+    "group": "75+",
+    "rows": 111607,
+    "predicted_pct": 20.4,
+    "observed_pct": 20.7
+   }
+  ],
+  "by_sex": [
+   {
+    "group": "Men",
+    "rows": 495200,
+    "predicted_pct": 22.0,
+    "observed_pct": 22.4
+   },
+   {
+    "group": "Women",
+    "rows": 526528,
+    "predicted_pct": 16.2,
+    "observed_pct": 16.4
+   }
+  ]
+ }
+}
