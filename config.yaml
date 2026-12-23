@@ -3,3 +3,4 @@ years: [2023, 2024, 2025]
 max_stay_days: 365   # una estancia mayor se descarta como extrema
 long_stay_days: 7    # "estancia larga" = más de 7 días
 min_group: 20        # no se publican grupos con menos egresos
+min_hospital_cases: 50   # fracturas operadas al año para comparar un hospital

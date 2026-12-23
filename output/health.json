@@ -1,6 +1,6 @@
 {
  "project": "health-analytics",
- "generated_at": "2026-12-21",
+ "generated_at": "2026-12-22",
  "source": "dgis",
  "kpis": [
   {
@@ -26,6 +26,12 @@
    "value": 12.6,
    "unit": "%",
    "delta": 0.4
+  },
+  {
+   "label": "Fracture beds a day above the typical hospital in 2025",
+   "value": 262,
+   "unit": "",
+   "delta": null
   },
   {
    "label": "Model ROC AUC on 2025",
@@ -1675,6 +1681,624 @@
    ]
   },
   {
+   "id": "institutions",
+   "type": "bar",
+   "title": "Who runs the hospitals (% of discharges)",
+   "x": "institution",
+   "series": [
+    {
+     "key": "share_pct",
+     "label": "Share of discharges"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "institution": "Ministry of Health (federal and state)",
+     "share_pct": 92.8,
+     "discharges": 2403741
+    },
+    {
+     "year": 2023,
+     "institution": "IMSS-Bienestar",
+     "share_pct": 6.8,
+     "discharges": 174981
+    },
+    {
+     "year": 2023,
+     "institution": "Other state and municipal",
+     "share_pct": 0.5,
+     "discharges": 12276
+    },
+    {
+     "year": 2024,
+     "institution": "IMSS-Bienestar",
+     "share_pct": 68.9,
+     "discharges": 1824617
+    },
+    {
+     "year": 2024,
+     "institution": "Ministry of Health (federal and state)",
+     "share_pct": 30.7,
+     "discharges": 813621
+    },
+    {
+     "year": 2024,
+     "institution": "Other state and municipal",
+     "share_pct": 0.4,
+     "discharges": 10729
+    },
+    {
+     "year": 2025,
+     "institution": "IMSS-Bienestar",
+     "share_pct": 68.9,
+     "discharges": 1788081
+    },
+    {
+     "year": 2025,
+     "institution": "Ministry of Health (federal and state)",
+     "share_pct": 30.8,
+     "discharges": 798855
+    },
+    {
+     "year": 2025,
+     "institution": "Other state and municipal",
+     "share_pct": 0.4,
+     "discharges": 9678
+    }
+   ]
+  },
+  {
+   "id": "stay_length",
+   "type": "bar",
+   "title": "Stays and bed-days by length of stay (%)",
+   "x": "length",
+   "series": [
+    {
+     "key": "stays_pct",
+     "label": "Share of stays"
+    },
+    {
+     "key": "bed_days_pct",
+     "label": "Share of bed-days"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "length": "0-1 days",
+     "stays_pct": 40.4,
+     "bed_days_pct": 9.9
+    },
+    {
+     "year": 2023,
+     "length": "2-3 days",
+     "stays_pct": 31.9,
+     "bed_days_pct": 18.2
+    },
+    {
+     "year": 2023,
+     "length": "4-7 days",
+     "stays_pct": 15.4,
+     "bed_days_pct": 19.4
+    },
+    {
+     "year": 2023,
+     "length": "8-14 days",
+     "stays_pct": 7.4,
+     "bed_days_pct": 18.5
+    },
+    {
+     "year": 2023,
+     "length": "15-30 days",
+     "stays_pct": 3.6,
+     "bed_days_pct": 17.6
+    },
+    {
+     "year": 2023,
+     "length": "Over 30 days",
+     "stays_pct": 1.3,
+     "bed_days_pct": 16.4
+    },
+    {
+     "year": 2024,
+     "length": "0-1 days",
+     "stays_pct": 39.1,
+     "bed_days_pct": 9.4
+    },
+    {
+     "year": 2024,
+     "length": "2-3 days",
+     "stays_pct": 32.3,
+     "bed_days_pct": 18.2
+    },
+    {
+     "year": 2024,
+     "length": "4-7 days",
+     "stays_pct": 15.9,
+     "bed_days_pct": 19.6
+    },
+    {
+     "year": 2024,
+     "length": "8-14 days",
+     "stays_pct": 7.6,
+     "bed_days_pct": 18.9
+    },
+    {
+     "year": 2024,
+     "length": "15-30 days",
+     "stays_pct": 3.7,
+     "bed_days_pct": 17.8
+    },
+    {
+     "year": 2024,
+     "length": "Over 30 days",
+     "stays_pct": 1.3,
+     "bed_days_pct": 16.2
+    },
+    {
+     "year": 2025,
+     "length": "0-1 days",
+     "stays_pct": 38.0,
+     "bed_days_pct": 8.9
+    },
+    {
+     "year": 2025,
+     "length": "2-3 days",
+     "stays_pct": 32.3,
+     "bed_days_pct": 17.6
+    },
+    {
+     "year": 2025,
+     "length": "4-7 days",
+     "stays_pct": 16.3,
+     "bed_days_pct": 19.7
+    },
+    {
+     "year": 2025,
+     "length": "8-14 days",
+     "stays_pct": 8.1,
+     "bed_days_pct": 19.4
+    },
+    {
+     "year": 2025,
+     "length": "15-30 days",
+     "stays_pct": 3.9,
+     "bed_days_pct": 18.3
+    },
+    {
+     "year": 2025,
+     "length": "Over 30 days",
+     "stays_pct": 1.4,
+     "bed_days_pct": 16.1
+    }
+   ]
+  },
+  {
+   "id": "patient_groups",
+   "type": "bar",
+   "title": "Stays and bed-days by type of patient (%)",
+   "x": "patient_group",
+   "series": [
+    {
+     "key": "stays_pct",
+     "label": "Share of stays"
+    },
+    {
+     "key": "bed_days_pct",
+     "label": "Share of bed-days"
+    }
+   ],
+   "filter_key": "year",
+   "data": [
+    {
+     "year": 2023,
+     "patient_group": "Everything else",
+     "stays_pct": 42.5,
+     "bed_days_pct": 46.6,
+     "beds": 11515.2,
+     "median_days": 2.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Pregnancy and childbirth",
+     "stays_pct": 36.6,
+     "bed_days_pct": 15.8,
+     "beds": 3899.6,
+     "median_days": 1.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Newborns with complications",
+     "stays_pct": 4.8,
+     "bed_days_pct": 11.5,
+     "beds": 2848.4,
+     "median_days": 5.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Fractures",
+     "stays_pct": 4.4,
+     "bed_days_pct": 7.4,
+     "beds": 1817.2,
+     "median_days": 4.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Diabetes and kidney failure",
+     "stays_pct": 4.8,
+     "bed_days_pct": 6.0,
+     "beds": 1478.8,
+     "median_days": 3.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Cancer",
+     "stays_pct": 3.5,
+     "bed_days_pct": 4.7,
+     "beds": 1164.2,
+     "median_days": 3.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Mental health",
+     "stays_pct": 1.3,
+     "bed_days_pct": 4.4,
+     "beds": 1077.1,
+     "median_days": 10.0
+    },
+    {
+     "year": 2023,
+     "patient_group": "Pneumonia and flu",
+     "stays_pct": 2.2,
+     "bed_days_pct": 3.7,
+     "beds": 921.4,
+     "median_days": 5.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Everything else",
+     "stays_pct": 44.7,
+     "bed_days_pct": 47.6,
+     "beds": 12007.8,
+     "median_days": 2.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Pregnancy and childbirth",
+     "stays_pct": 34.2,
+     "bed_days_pct": 14.7,
+     "beds": 3702.0,
+     "median_days": 1.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Newborns with complications",
+     "stays_pct": 4.6,
+     "bed_days_pct": 11.2,
+     "beds": 2812.2,
+     "median_days": 5.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Fractures",
+     "stays_pct": 4.6,
+     "bed_days_pct": 7.4,
+     "beds": 1868.7,
+     "median_days": 4.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Diabetes and kidney failure",
+     "stays_pct": 5.1,
+     "bed_days_pct": 6.2,
+     "beds": 1574.1,
+     "median_days": 3.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Cancer",
+     "stays_pct": 3.3,
+     "bed_days_pct": 4.9,
+     "beds": 1223.4,
+     "median_days": 3.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Mental health",
+     "stays_pct": 1.3,
+     "bed_days_pct": 4.4,
+     "beds": 1106.3,
+     "median_days": 9.0
+    },
+    {
+     "year": 2024,
+     "patient_group": "Pneumonia and flu",
+     "stays_pct": 2.1,
+     "bed_days_pct": 3.6,
+     "beds": 917.4,
+     "median_days": 5.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Everything else",
+     "stays_pct": 44.2,
+     "bed_days_pct": 46.9,
+     "beds": 11581.0,
+     "median_days": 2.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Pregnancy and childbirth",
+     "stays_pct": 33.4,
+     "bed_days_pct": 14.1,
+     "beds": 3487.4,
+     "median_days": 1.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Newborns with complications",
+     "stays_pct": 4.7,
+     "bed_days_pct": 11.1,
+     "beds": 2755.0,
+     "median_days": 5.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Fractures",
+     "stays_pct": 5.0,
+     "bed_days_pct": 8.0,
+     "beds": 1977.0,
+     "median_days": 4.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Diabetes and kidney failure",
+     "stays_pct": 5.6,
+     "bed_days_pct": 6.6,
+     "beds": 1632.8,
+     "median_days": 3.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Cancer",
+     "stays_pct": 3.3,
+     "bed_days_pct": 4.9,
+     "beds": 1212.7,
+     "median_days": 4.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Mental health",
+     "stays_pct": 1.4,
+     "bed_days_pct": 4.4,
+     "beds": 1090.9,
+     "median_days": 10.0
+    },
+    {
+     "year": 2025,
+     "patient_group": "Pneumonia and flu",
+     "stays_pct": 2.4,
+     "bed_days_pct": 3.9,
+     "beds": 974.8,
+     "median_days": 5.0
+    }
+   ]
+  },
+  {
+   "id": "fractures_by_state",
+   "type": "bar",
+   "title": "Days in hospital with an operated arm or leg fracture, adults, 2023-2025",
+   "x": "state",
+   "series": [
+    {
+     "key": "adjusted_days",
+     "label": "Adjusted average"
+    },
+    {
+     "key": "median_days",
+     "label": "Median"
+    }
+   ],
+   "filter_key": null,
+   "data": [
+    {
+     "state": "Quintana Roo",
+     "adjusted_days": 13.7,
+     "median_days": 11.0,
+     "discharges": 1803
+    },
+    {
+     "state": "Baja California",
+     "adjusted_days": 13.4,
+     "median_days": 11.0,
+     "discharges": 2173
+    },
+    {
+     "state": "Baja California Sur",
+     "adjusted_days": 11.7,
+     "median_days": 10.0,
+     "discharges": 1044
+    },
+    {
+     "state": "Chiapas",
+     "adjusted_days": 11.6,
+     "median_days": 10.0,
+     "discharges": 3837
+    },
+    {
+     "state": "Ciudad de México",
+     "adjusted_days": 11.3,
+     "median_days": 9.0,
+     "discharges": 9021
+    },
+    {
+     "state": "Durango",
+     "adjusted_days": 11.3,
+     "median_days": 9.0,
+     "discharges": 2477
+    },
+    {
+     "state": "Yucatán",
+     "adjusted_days": 11.1,
+     "median_days": 9.0,
+     "discharges": 1989
+    },
+    {
+     "state": "San Luis Potosí",
+     "adjusted_days": 11.0,
+     "median_days": 8.0,
+     "discharges": 4693
+    },
+    {
+     "state": "Sonora",
+     "adjusted_days": 10.8,
+     "median_days": 9.0,
+     "discharges": 3598
+    },
+    {
+     "state": "Campeche",
+     "adjusted_days": 10.6,
+     "median_days": 9.0,
+     "discharges": 1480
+    },
+    {
+     "state": "Guanajuato",
+     "adjusted_days": 9.7,
+     "median_days": 8.0,
+     "discharges": 10787
+    },
+    {
+     "state": "Tabasco",
+     "adjusted_days": 9.3,
+     "median_days": 8.0,
+     "discharges": 3395
+    },
+    {
+     "state": "Tamaulipas",
+     "adjusted_days": 9.3,
+     "median_days": 7.0,
+     "discharges": 4546
+    },
+    {
+     "state": "Sinaloa",
+     "adjusted_days": 9.2,
+     "median_days": 8.0,
+     "discharges": 5289
+    },
+    {
+     "state": "Guerrero",
+     "adjusted_days": 9.2,
+     "median_days": 8.0,
+     "discharges": 3951
+    },
+    {
+     "state": "Coahuila",
+     "adjusted_days": 9.0,
+     "median_days": 7.0,
+     "discharges": 1532
+    },
+    {
+     "state": "Nayarit",
+     "adjusted_days": 9.0,
+     "median_days": 8.0,
+     "discharges": 1607
+    },
+    {
+     "state": "Colima",
+     "adjusted_days": 8.8,
+     "median_days": 7.0,
+     "discharges": 1759
+    },
+    {
+     "state": "Veracruz",
+     "adjusted_days": 8.8,
+     "median_days": 6.0,
+     "discharges": 9117
+    },
+    {
+     "state": "Chihuahua",
+     "adjusted_days": 8.7,
+     "median_days": 8.0,
+     "discharges": 6108
+    },
+    {
+     "state": "Morelos",
+     "adjusted_days": 8.3,
+     "median_days": 7.0,
+     "discharges": 2902
+    },
+    {
+     "state": "Puebla",
+     "adjusted_days": 7.9,
+     "median_days": 6.0,
+     "discharges": 6330
+    },
+    {
+     "state": "Tlaxcala",
+     "adjusted_days": 7.7,
+     "median_days": 6.0,
+     "discharges": 2165
+    },
+    {
+     "state": "Michoacán",
+     "adjusted_days": 7.4,
+     "median_days": 5.0,
+     "discharges": 5567
+    },
+    {
+     "state": "Estado de México",
+     "adjusted_days": 7.4,
+     "median_days": 6.0,
+     "discharges": 11969
+    },
+    {
+     "state": "Nuevo León",
+     "adjusted_days": 7.3,
+     "median_days": 6.0,
+     "discharges": 2584
+    },
+    {
+     "state": "Zacatecas",
+     "adjusted_days": 6.3,
+     "median_days": 5.0,
+     "discharges": 3078
+    },
+    {
+     "state": "Oaxaca",
+     "adjusted_days": 6.3,
+     "median_days": 4.0,
+     "discharges": 2710
+    },
+    {
+     "state": "Querétaro",
+     "adjusted_days": 6.0,
+     "median_days": 4.0,
+     "discharges": 3628
+    },
+    {
+     "state": "Hidalgo",
+     "adjusted_days": 5.4,
+     "median_days": 4.0,
+     "discharges": 5528
+    },
+    {
+     "state": "Jalisco",
+     "adjusted_days": 4.9,
+     "median_days": 3.0,
+     "discharges": 5154
+    },
+    {
+     "state": "Aguascalientes",
+     "adjusted_days": 4.7,
+     "median_days": 4.0,
+     "discharges": 2833
+    }
+   ]
+  },
+  {
    "id": "calibration",
    "type": "line",
    "title": "Predicted and observed long stays by risk group, 2025 (%)",
@@ -1811,6 +2435,10 @@
  ],
  "highlights": [
   "Stays over 7 days were 13.3% of stays in 2025 but used 53.8% of bed-days.",
+  "Newborns with complications, fractures and mental health were 11% of stays in 2025 but 24% of bed-days.",
+  "For adults with an operated arm or leg fracture, the adjusted average stay ranges from 4.7 to 13.7 days across states.",
+  "If hospitals above the typical fracture stay matched it, about 262 beds a day would be free in 2025.",
+  "IMSS-Bienestar hospitals went from 7% of discharges in 2023 to 69% in 2025.",
   "The top reason for hospitalization in 2025 was pregnancy and childbirth, with 27.5% of discharges.",
   "Stays over 7 days went from 12.2% in 2023 to 13.3% in 2025. With the same mix of diagnoses, 2025 would be 12.6%.",
   "Mental health had the highest share of long stays in 2025: 57.7%.",
@@ -1818,7 +2446,9 @@
   "Of the 10% of patients the model rates as highest risk, 55% had a long stay, against 51% when using the diagnosis alone."
  ],
  "limitations": [
-  "Only hospitals run by the Ministry of Health. Social security and private hospitals are not included.",
+  "Covers public hospitals of the Ministry of Health, state health services and IMSS-Bienestar. Regular IMSS, ISSSTE, military and private hospitals are not included.",
+  "The date of surgery is not recorded, so the data cannot show whether fracture patients were waiting for surgery or recovering from it.",
+  "Fracture stays are adjusted for bone, age and sex, but not for severity, other injuries or how each hospital records its discharges.",
   "There is no patient identifier, so readmissions cannot be measured.",
   "Deaths and transfers shorten a stay, so a short stay is not always a good outcome.",
   "State values are adjusted for diagnosis, age and sex, but not for severity or type of hospital. They are not a quality ranking.",

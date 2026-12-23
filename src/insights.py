@@ -71,11 +71,25 @@ def build_health(stays, model, config, source):
         feature=model["importance"]["feature"].map(FEATURE_NAMES)
     )
 
+    groups, fractures = stays["by_patient_group"], stays["fractures_by_state"]
+    beds = stays["fracture_beds"].iloc[0]
+    institutions = stays["by_institution"]
+    bienestar = institutions[institutions["institution"] == "IMSS-Bienestar"]
+    bienestar = bienestar.set_index("year")["share_pct"]
+    heavy = groups[
+        (groups["year"] == test_year)
+        & groups["patient_group"].isin(["Newborns with complications", "Fractures", "Mental health"])
+    ]
+
     top = chapters[chapters["year"] == last["year"]].iloc[0]
     longest = chapters[chapters["year"] == last["year"]].nlargest(1, "long_stay_pct").iloc[0]
     limitations = [
-        "Only hospitals run by the Ministry of Health. Social security and private hospitals "
-        "are not included.",
+        "Covers public hospitals of the Ministry of Health, state health services and "
+        "IMSS-Bienestar. Regular IMSS, ISSSTE, military and private hospitals are not included.",
+        "The date of surgery is not recorded, so the data cannot show whether fracture patients "
+        "were waiting for surgery or recovering from it.",
+        "Fracture stays are adjusted for bone, age and sex, but not for severity, other injuries "
+        "or how each hospital records its discharges.",
         "There is no patient identifier, so readmissions cannot be measured.",
         "Deaths and transfers shorten a stay, so a short stay is not always a good outcome.",
         "State values are adjusted for diagnosis, age and sex, but not for severity or type of "
@@ -100,6 +114,8 @@ def build_health(stays, model, config, source):
                 round(float(last["long_stay_days_pct"] - first["long_stay_days_pct"]), 1)),
             kpi(f"Stays over {days} days, with the {train_year} mix of diagnoses", round(float(last["same_mix_pct"]), 1), "%",
                 round(float(last["same_mix_pct"] - first["same_mix_pct"]), 1)),
+            kpi(f"Fracture beds a day above the typical hospital in {test_year}",
+                round(float(beds["avoidable_beds"]))),
             kpi(f"Model ROC AUC on {test_year}", round(float(final["roc_auc"]), 3)),
         ],
         "charts": [
@@ -142,6 +158,31 @@ def build_health(stays, model, config, source):
                 records(states, ["state", "adjusted_pct", "long_stay_pct", "discharges"]),
             ),
             chart(
+                "institutions", "bar", "Who runs the hospitals (% of discharges)", "institution",
+                {"share_pct": "Share of discharges"},
+                records(institutions, ["year", "institution", "share_pct", "discharges"]), "year",
+            ),
+            chart(
+                "stay_length", "bar", "Stays and bed-days by length of stay (%)", "length",
+                {"stays_pct": "Share of stays", "bed_days_pct": "Share of bed-days"},
+                records(stays["by_length"], ["year", "length", "stays_pct", "bed_days_pct"]), "year",
+            ),
+            chart(
+                "patient_groups", "bar", "Stays and bed-days by type of patient (%)", "patient_group",
+                {"stays_pct": "Share of stays", "bed_days_pct": "Share of bed-days"},
+                records(
+                    groups,
+                    ["year", "patient_group", "stays_pct", "bed_days_pct", "beds", "median_days"],
+                ), "year",
+            ),
+            chart(
+                "fractures_by_state", "bar",
+                f"Days in hospital with an operated arm or leg fracture, adults, "
+                f"{train_year}-{test_year}", "state",
+                {"adjusted_days": "Adjusted average", "median_days": "Median"},
+                records(fractures, ["state", "adjusted_days", "median_days", "discharges"]),
+            ),
+            chart(
                 "calibration", "line", f"Predicted and observed long stays by risk group, {test_year} (%)",
                 "group", {"predicted_pct": "Predicted", "observed_pct": "Observed"},
                 records(model["calibration"], group_columns),
@@ -155,6 +196,16 @@ def build_health(stays, model, config, source):
         "highlights": [
             f"Stays over {days} days were {last['long_stay_pct']:.1f}% of stays in {test_year} but used "
             f"{last['long_stay_days_pct']:.1f}% of bed-days.",
+            f"Newborns with complications, fractures and mental health were "
+            f"{heavy['stays_pct'].sum():.0f}% of stays in {test_year} but "
+            f"{heavy['bed_days_pct'].sum():.0f}% of bed-days.",
+            f"For adults with an operated arm or leg fracture, the adjusted average stay ranges "
+            f"from {fractures['adjusted_days'].min():.1f} to "
+            f"{fractures['adjusted_days'].max():.1f} days across states.",
+            f"If hospitals above the typical fracture stay matched it, about "
+            f"{beds['avoidable_beds']:.0f} beds a day would be free in {test_year}.",
+            f"IMSS-Bienestar hospitals went from {bienestar.get(train_year, 0):.0f}% of discharges "
+            f"in {train_year} to {bienestar.get(test_year, 0):.0f}% in {test_year}.",
             f"The top reason for hospitalization in {test_year} was {top['chapter'].lower()}, "
             f"with {top['share_pct']:.1f}% of discharges.",
             f"Stays over {days} days went from {first['long_stay_pct']:.1f}% in {train_year} to "

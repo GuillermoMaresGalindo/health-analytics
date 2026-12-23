@@ -106,3 +106,115 @@ FROM expected
 GROUP BY state_code
 HAVING count(*) >= getvariable('min_group')
 ORDER BY adjusted_pct DESC, state_code;
+
+-- Quién administra los hospitales que reportan. Cambió mucho en 2024.
+CREATE VIEW by_institution AS
+SELECT
+    year,
+    institution,
+    count(*) AS discharges,
+    100 * count(*) / sum(count(*)) OVER (PARTITION BY year) AS share_pct
+FROM discharges
+GROUP BY year, institution
+HAVING count(*) >= getvariable('min_group')
+ORDER BY year, discharges DESC;
+
+CREATE VIEW by_length AS
+SELECT
+    year,
+    CASE
+        WHEN stay_days <= 1 THEN '0-1 days'
+        WHEN stay_days <= 3 THEN '2-3 days'
+        WHEN stay_days <= 7 THEN '4-7 days'
+        WHEN stay_days <= 14 THEN '8-14 days'
+        WHEN stay_days <= 30 THEN '15-30 days'
+        ELSE 'Over 30 days'
+    END AS length,
+    count(*) AS discharges,
+    100 * count(*) / sum(count(*)) OVER (PARTITION BY year) AS stays_pct,
+    100 * sum(stay_days) / sum(sum(stay_days)) OVER (PARTITION BY year) AS bed_days_pct
+FROM discharges
+WHERE NOT short_stay_service
+GROUP BY 1, 2
+HAVING count(*) >= getvariable('min_group')
+ORDER BY year, min(stay_days);
+
+-- Grupos de pacientes que se entienden sin conocer la CIE-10. No se traslapan.
+-- beds = camas ocupadas en un día promedio.
+CREATE VIEW by_patient_group AS
+WITH grouped AS (
+    SELECT
+        *,
+        CASE
+            WHEN main_chapter = 'Pregnancy and childbirth' THEN 'Pregnancy and childbirth'
+            WHEN main_chapter = 'Newborn conditions' THEN 'Newborns with complications'
+            WHEN main_dx3 IN ('S02', 'S12', 'S22', 'S32', 'S42', 'S52', 'S62', 'S72', 'S82', 'S92')
+                THEN 'Fractures'
+            WHEN main_chapter = 'Mental health' THEN 'Mental health'
+            WHEN main_dx3 BETWEEN 'E10' AND 'E14' OR main_dx3 BETWEEN 'N17' AND 'N19'
+                THEN 'Diabetes and kidney failure'
+            WHEN main_dx3[1] = 'C' THEN 'Cancer'
+            WHEN main_dx3 BETWEEN 'J09' AND 'J18' THEN 'Pneumonia and flu'
+            ELSE 'Everything else'
+        END AS patient_group
+    FROM discharges
+    WHERE NOT short_stay_service
+)
+SELECT
+    year,
+    patient_group,
+    count(*) AS discharges,
+    100 * count(*) / sum(count(*)) OVER (PARTITION BY year) AS stays_pct,
+    100 * sum(stay_days) / sum(sum(stay_days)) OVER (PARTITION BY year) AS bed_days_pct,
+    sum(stay_days) / 365 AS beds,
+    median(stay_days) AS median_days
+FROM grouped
+GROUP BY year, patient_group
+HAVING count(*) >= getvariable('min_group')
+ORDER BY year, bed_days_pct DESC;
+
+-- Adultos operados con fractura de brazo o pierna (húmero, antebrazo, fémur, pierna o tobillo).
+-- Sin defunciones ni traslados, que cortan la estancia. expected_days es el promedio nacional
+-- para el mismo año, hueso, edad y sexo.
+CREATE VIEW operated_fractures AS
+SELECT
+    year,
+    hospital,
+    state_code,
+    stay_days,
+    avg(stay_days) OVER (PARTITION BY year, main_dx3, age_group(age_years), sex) AS expected_days
+FROM discharges
+WHERE NOT short_stay_service
+  AND operated
+  AND main_dx3 IN ('S42', 'S52', 'S72', 'S82')
+  AND age_years >= 18
+  AND NOT coalesce(died OR transferred, false);
+
+CREATE VIEW fractures_by_state AS
+SELECT
+    state_code,
+    count(*) AS discharges,
+    median(stay_days) AS median_days,
+    sum(stay_days) / sum(expected_days) * (SELECT avg(stay_days) FROM operated_fractures)
+        AS adjusted_days
+FROM operated_fractures
+GROUP BY state_code
+HAVING count(*) >= getvariable('min_group')
+ORDER BY adjusted_days DESC, state_code;
+
+-- Camas que se liberarían en el último año si los hospitales con estancias más largas que el
+-- hospital mediano, a igual hueso, edad y sexo, bajaran hasta ese nivel.
+CREATE VIEW fracture_beds AS
+WITH hospitals AS (
+    SELECT sum(stay_days) AS stay_days, sum(expected_days) AS expected_days
+    FROM operated_fractures
+    WHERE year = (SELECT max(year) FROM discharges)
+    GROUP BY hospital
+    HAVING count(*) >= getvariable('min_hospital_cases')
+),
+typical AS (SELECT median(stay_days / expected_days) AS ratio FROM hospitals)
+SELECT
+    count(*) AS hospitals,
+    sum(stay_days) / 365 AS beds,
+    sum(greatest(stay_days - ratio * expected_days, 0)) / 365 AS avoidable_beds
+FROM hospitals, typical;

@@ -85,6 +85,7 @@ def test_no_private_data(insights_text):
     allowed = {
         "year", "chapter", "age_group", "Men", "Women", "state", "group", "feature", "auc_drop",
         "discharges", "rows", "share_pct", "long_stay_pct", "same_mix_pct", "adjusted_pct",
+        "institution", "length", "patient_group", "beds", "adjusted_days",
         "median_days", "mean_days", "stays_pct", "bed_days_pct", "predicted_pct", "observed_pct",
     }
     tables = [chart["data"] for chart in data["charts"]]
@@ -108,10 +109,17 @@ def discharge(copies=1, **changes):
 
 
 def load_rows(folder, rows_by_year):
+    """`operated` no es columna de la DGIS: marca qué egresos llevan cirugía en Procedimientos."""
     for year, rows in rows_by_year.items():
-        lines = ["|".join(rows[0]), *("|".join(map(str, row.values())) for row in rows)]
+        columns = [column for column in rows[0] if column != "operated"]
+        lines, procedures = ["|".join(["ID", *columns])], ["ID|TIPO|QUIROF"]
+        for number, row in enumerate(rows, 1):
+            lines.append("|".join(map(str, [number, *(row[column] for column in columns)])))
+            # Dos cirugías no deben duplicar el egreso.
+            procedures += [f"{number}|Q|1"] * 2 if row.get("operated") else [f"{number}|T|2"]
         with zipfile.ZipFile(folder / f"ssa_egresos_{year}.zip", "w") as archive:
             archive.writestr("Registros/Egresos.txt", "\r\n".join(lines) + "\r\n")
+            archive.writestr("Registros/Procedimientos.txt", "\r\n".join(procedures) + "\r\n")
     return discharges.load({**CONFIG, "years": list(rows_by_year)}, folder)
 
 
@@ -178,6 +186,38 @@ def test_bed_days(tmp_path):
     chapters = result["by_chapter"].set_index("chapter")
     assert chapters.loc["Mental health", "stays_pct"] == pytest.approx(20)
     assert chapters.loc["Mental health", "bed_days_pct"] == pytest.approx(80)
+
+
+def test_operated_fractures(tmp_path):
+    def fractures(copies, state, days, dx="S720", **changes):
+        return discharge(copies, CLUES=f"{state}SSA000001", DIAS_ESTA=days, DIAG_INI=dx,
+                         AFECPRIN=dx, **{"operated": True, **changes})
+
+    con = load_rows(tmp_path, {2023: [
+        *fractures(60, "AS", 4),
+        *fractures(60, "BC", 8),
+        *fractures(60, "CS", 12),
+        *fractures(30, "AS", 90, operated=False),
+        *fractures(30, "AS", 90, MOTEGRE=5),  # defunción
+        *fractures(30, "AS", 90, dx="S020"),  # cráneo
+    ]})
+    result = stays.analyze(CONFIG, con)
+    states = result["fractures_by_state"].set_index("state")
+    assert states["discharges"].tolist() == [60, 60, 60]
+    assert states.loc["Aguascalientes", "adjusted_days"] == pytest.approx(4)
+    assert states.loc["Chiapas", "adjusted_days"] == pytest.approx(12)
+    # El hospital mediano tarda 8 días: solo sobran 4 días en cada caso de Chiapas.
+    assert result["fracture_beds"]["avoidable_beds"].iloc[0] == pytest.approx(60 * 4 / 365)
+
+
+def test_institutions(tmp_path):
+    con = load_rows(tmp_path, {2023: [
+        *discharge(50, CLUES="ASSSA000001"),
+        *discharge(30, CLUES="ASIMB000001"),
+        *discharge(20, CLUES="ASIMO000001"),
+    ]})
+    shares = stays.analyze(CONFIG, con)["by_institution"].set_index("institution")["share_pct"]
+    assert shares["IMSS-Bienestar"] == pytest.approx(50)
 
 
 # --- Modelo ---

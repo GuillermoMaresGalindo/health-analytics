@@ -1,9 +1,12 @@
--- Variables que define src/discharges.py: raw_glob, max_stay_days, long_stay_days.
+-- Variables que define src/discharges.py: discharges_glob, procedures_glob,
+-- max_stay_days, long_stay_days.
 -- Solo se leen las columnas que usa el análisis.
 
 CREATE TEMP TABLE raw AS
 SELECT
     parse_filename(filename, true)::INTEGER AS year,
+    ID AS id,
+    CLUES AS hospital,
     left(CLUES, 2) AS state_code,
     DIAS_ESTA::INTEGER AS stay_days,
     CVEEDAD AS age_unit,
@@ -19,9 +22,18 @@ SELECT
     upper(trim(DIAG_INI)) AS admission_dx,
     upper(trim(AFECPRIN)) AS main_dx
 FROM read_csv(
-    getvariable('raw_glob'),
+    getvariable('discharges_glob'),
     delim = '|', header = true, all_varchar = true, quote = '', nullstr = 'NULL', filename = true
 );
+
+-- Egresos con al menos una cirugía en quirófano. El archivo no trae la fecha de la cirugía.
+CREATE TEMP TABLE operated AS
+SELECT DISTINCT parse_filename(filename, true)::INTEGER AS year, ID AS id
+FROM read_csv(
+    getvariable('procedures_glob'),
+    delim = '|', header = true, all_varchar = true, quote = '', nullstr = 'NULL', filename = true
+)
+WHERE TIPO = 'Q' AND QUIROF = '1';
 
 -- Capítulos de la CIE-10.
 CREATE MACRO icd_chapter(code) AS CASE
@@ -52,7 +64,14 @@ END;
 CREATE TABLE discharges AS
 SELECT
     year,
+    hospital,  -- solo para comparar; nunca se publica
     state_code,
+    -- Quién administra el hospital, según la clave de institución dentro de la CLUES.
+    CASE
+        WHEN hospital[3:5] IN ('IMB', 'IMO') THEN 'IMSS-Bienestar'
+        WHEN hospital[3:5] = 'SSA' THEN 'Ministry of Health (federal and state)'
+        ELSE 'Other state and municipal'
+    END AS institution,
     stay_days,
     stay_days > getvariable('long_stay_days') AS long_stay,
     -- Las edades en horas, días o meses son menores de un año.
@@ -68,9 +87,14 @@ SELECT
     admission_weekday,
     admission_dx,
     icd_chapter(admission_dx) AS admission_chapter,
-    icd_chapter(main_dx) AS main_chapter
+    main_dx[1:3] AS main_dx3,
+    icd_chapter(main_dx) AS main_chapter,
+    operated.id IS NOT NULL AS operated
 FROM raw
-WHERE stay_days BETWEEN 0 AND getvariable('max_stay_days');
+LEFT JOIN operated USING (year, id)
+WHERE stay_days BETWEEN 0 AND getvariable('max_stay_days')
+-- Orden fijo: el JOIN no lo conserva, y el modelo depende de él para desempatar.
+ORDER BY year, id::INTEGER;
 
 -- Población del modelo: adultos en hospitalización normal, sin embarazo o parto,
 -- condiciones de recién nacido ni ingresos administrativos.
